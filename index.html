@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  VAISHNAVI GORE – 2026 PORTFOLIO  (scrolling site, pure HTML + CSS)
+  No JavaScript. No Bootstrap. Everything you see is made with the two
+  files:  index.html  (content)  +  style.css  (look & animation).
+  =====================================================================
+  HOW THE PAGE IS BUILT – explain this when you present:
+
+  1. It is ONE LONG PAGE. Each coloured band you scroll past is a
+     <section>. The order of the sections here = the order on screen.
+
+  2. THE MENU LINKS ("Home / About me / Content / Contact") are normal
+     links:  <a href="#about">  jumps to the element with id="about".
+
+  3. SCROLL ANIMATIONS WITHOUT JAVASCRIPT
+     Modern CSS can tie an animation to the scrollbar
+     ("animation-timeline: view()"). Posters slide in, plates pop up and
+     the letters of CONTENTS drop *as you scroll*. Browsers that don't
+     support it simply show the finished layout – nothing breaks.
+
+  4. HOVER / CLICK EFFECTS: :hover (zoom, tilt), a radio-button trick for
+     the "Children's Book | Sutradhar" tabs, and :has() for the sticky
+     illustration list.
+
+  5. RESPONSIVE: sizes are written in vw (1vw = 1% of the window width)
+     so the whole design scales; @media queries at the bottom of
+     style.css re-arrange the layout for tablets and phones.
+
+  Comments starting with "STEP" mark each section so you can walk people
+  through the page from top to bottom.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the site fit phone screens instead of showing a tiny desktop copy -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaishnavi Gore – Portfolio 2026</title>
+
+  <!-- Google Fonts (needs internet; fallbacks are listed in style.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alike&family=Courier+Prime&family=Libre+Baskerville:wght@400;700&family=Oswald:wght@400;700&family=Playball&family=Special+Elite&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ===============================================================
+     STEP 1 – HERO  (green scrolling banner + big title)
+     =============================================================== -->
+<div class="top" id="home">
+
+  <!-- MARQUEE = an endless scrolling banner (see .marquee in style.css) -->
+  <div class="marquee marquee--welcome" aria-hidden="true"><div class="marquee__track"><div class="marquee__half"><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i></div><div class="marquee__half"><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i></div></div></div>
+
+  <header class="hero">
+    <p class="hero__year">2026</p>
+    <h1 class="hero__title">PORTFOLIO</h1>
+  </header>
+
+  <!-- ===============================================================
+       STEP 2 – "ABOUT ME!" FOLDER
+       A dark folder shape (CSS) holding one picture (the tin collage).
+       The picture moves slowly while you scroll = parallax.
+       =============================================================== -->
+  <section class="folder" id="about">
+    <h2 class="folder__title">About me!</h2>
+    <img class="folder__img parallax" src="images/about-collage.jpg"
+         alt="Collage inside two tins: Luffy figure, camera, Totoro, headphones, a cat and a note saying Favorite person">
+  </section>
+</div>
+
+
+<!-- ===============================================================
+     STEP 3 – BIO  (photo, pink note, skills, contact, education)
+     A CSS GRID with 3 columns places everything.
+     =============================================================== -->
+<section class="bio">
+  <div class="bio__photo reveal">
+    <img src="images/about-photo.jpg" alt="Vaishnavi with a Totoro keychain, a plush and an iced coffee">
+  </div>
+
+  <div class="bio__note reveal">
+    <p>Hii!, i am vaishnavi (Vivi for short), currently a design student, who loves
+    turning ideas into visuals through illustrations and graphics. i see design as
+    both problem solving and storytelling, a way to make ideas not only seen but
+    also felt. With a strong sense of responsibility and an eagerness to grow, I'm
+    excited to contribute my creativity to new opportunities ahead.</p>
+    <!-- <img class="bio__mugs" src="images/about-mugs.jpg" alt="Stack of cartoon mugs"> -->
+  </div>
+
+  <div class="bio__side reveal">
+    <h3 class="plain-h">Hard Skills</h3>
+    <!-- Software "icons" drawn with CSS only -->
+    <div class="tools">
+      <span class="tool tool--ai">Ai</span>
+      <span class="tool tool--fig"><i></i><i></i><i></i><i></i></span>
+      <span class="tool tool--id">Id</span>
+      <span class="tool tool--ps">Ps</span>
+      <span class="tool tool--web">W</span>
+      <span class="tool tool--canva">c</span>
+    </div>
+    <h3 class="plain-h">Languages</h3>
+    <ul class="langs"><li>English</li><li>Marathi</li><li>Hindi</li></ul>
+  </div>
+
+  <section class="bio__contact reveal">
+    <h3 class="serif-h">Contact</h3>
+    <ul>
+      <li>vaishnavidesigns15@gmail.com</li>
+      <li>9892283751</li>
+      <li>@vivixartts / @vivi.d.signs</li>
+      <li>Vaishnavi gore</li>
+    </ul>
+  </section>
+
+  <section class="bio__edu reveal">
+    <h3 class="serif-h">Education</h3>
+    <ul>
+      <li><b>2029</b><span>Atlas Skill Tech University (ISDI)<small>1st year CGPA <i>8.43</i></small></span></li>
+      <li><b>2025</b><span>Patkar Varde College<small>12th <i>75%</i></small></span></li>
+      <li><b>2023</b><span>Yashodham High School<small>10th <i>85%</i></small></span></li>
+    </ul>
+  </section>
+
+  <section class="bio__soft reveal">
+    <h3 class="serif-h">Soft Skills</h3>
+    <ul class="pills">
+      <li>Leadership</li><li>Problem solving</li><li>Teamwork</li><li>Communication</li>
+      <li>Adaptability</li><li>Positive attitude</li><li>Creativity</li><li>Storytelling</li><li>Integrity</li>
+    </ul>
+  </section>
+</section>
+
+
+<!-- ===============================================================
+     STEP 4 – NAVIGATION BAR
+     It sits in the page flow. Its colour changes from lavender to deep
+     indigo while it scrolls into view (scroll-driven animation).
+     =============================================================== -->
+<nav class="bar" aria-label="Main">
+  <a class="pill pill--home" href="#home">Home</a>
+  <div class="bar__links">
+    <a class="pill" href="#about">About me</a>
+    <a class="pill" href="#content">Content</a>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</nav>
+
+
+<!-- ===============================================================
+     STEP 5 – CONTENTS "MENU"  (restaurant theme)
+     The menu card with a waiter, and 6 plates = 6 links.
+     The letters C-O-N-T-E-N-T-S drop in one by one as you scroll.
+     =============================================================== -->
+<section class="menu" id="content">
+
+  <div class="menu__cover">
+    <img src="images/menu-cover.jpg" alt="Waiter serving a menu card">
+    <!-- each letter has --i (its order) used to delay its animation -->
+    <p class="letters" aria-label="Contents">
+      <span style="--i:0;--x:45%;--y:27%;--r:-20deg">C</span>
+      <span style="--i:1;--x:52.5%;--y:33%;--r:15deg">O</span>
+      <span style="--i:2;--x:46.8%;--y:38%;--r:-25deg">N</span>
+      <span style="--i:3;--x:56%;--y:40%;--r:20deg">T</span>
+      <span style="--i:4;--x:50.6%;--y:47.5%;--r:-15deg">E</span>
+      <span style="--i:5;--x:61.5%;--y:48.5%;--r:25deg">N</span>
+      <span style="--i:6;--x:52.2%;--y:53.5%;--r:-20deg">T</span>
+      <span style="--i:7;--x:59%;--y:58%;--r:25deg">S</span>
+    </p>
+  </div>
+
+  <a class="plate plate--posters"  href="#posters">     <img src="images/plate-posters.jpg"   alt=""><span>Posters</span></a>
+  <a class="plate plate--branding" href="#branding">    <img src="images/plate-branding.jpg"  alt=""><span>Branding</span></a>
+  <a class="plate plate--photo"    href="#photography"> <img src="images/plate-photo.jpg"     alt=""><span>Photo<br>graphy</span></a>
+  <a class="plate plate--book"     href="#book">        <img src="images/plate-book.jpg"      alt=""><span>Book</span></a>
+  <a class="plate plate--sut"      href="#projects">    <img src="images/plate-sutradhar.jpg" alt=""><span>Sutradhar</span></a>
+  <a class="plate plate--sketch"   href="#sketchbook">  <img src="images/plate-sketch.jpg"     alt=""><span>Sketch book</span></a>
+</section>
+
+
+<!-- ===============================================================
+     STEP 6 – POSTERS
+     (a) marquee  (b) two rows of posters that slide in from opposite sides
+     (c) six framed posters that float up one by one
+     =============================================================== -->
+<section class="posters" id="posters">
+
+  <div class="marquee marquee--posters" aria-hidden="true"><div class="marquee__track"><div class="marquee__half"><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i></div><div class="marquee__half"><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i><span>Posters</span><i class="star star--sm"></i></div></div></div>
+
+  <div class="gallery">
+    <div class="gallery__row gallery__row--a"><img src="Frame 72 figma posters envelope.png" alt="Poster row 1: Oppenheimer, Spider-Man, Max Protein, Neon Beats Night, InAmigos NGO"></div>
+    <!-- <div class="gallery__row gallery__row--b"><img src="images/posters-row2.jpg" alt="Poster row 2: NGO campaigns, Strings of Legacy theatre posters, Rethink Waste"></div> -->
+    <span class="star star--white gallery__star"></span>
+  </div>
+
+  <div class="frames">
+    <img class="frame reveal" src="images/frame-strings.jpg" alt="Strings of Legacy poster in a green frame">
+    <img class="frame reveal" src="images/frame-oppen.jpg"   alt="Oppenheimer poster in a pink frame">
+    <img class="frame reveal" src="images/frame-spider.jpg"  alt="Spider-Man poster in a blue frame">
+    <img class="frame reveal" src="images/frame-neon.jpg"    alt="Neon Beats Night poster in a painted frame">
+    <img class="frame reveal" src="images/frame-rethink.jpg" alt="Rethink Waste poster in an olive frame">
+    <img class="frame reveal" src="images/frame-power.jpg"   alt="Max Protein poster in a lilac frame">
+  </div>
+
+  <div class="marquee marquee--photography" aria-hidden="true"><div class="marquee__track"><div class="marquee__half"><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i></div><div class="marquee__half"><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i><span>Photography</span><i class="star star--sm"></i></div></div></div>
+</section>
+
+ 
+<!-- ===============================================================
+     STEP 7 – PHOTOGRAPHY  (film strips hanging on a string + photo grid)
+     =============================================================== -->
+<section class="photo" id="photography">
+
+  <div class="film">
+    <img src="images/film-1.jpg" alt="Film strip: idol procession">
+    <img src="images/film-2.jpg" alt="Film strip: arch and old building">
+    <img src="images/film-3.jpg" alt="Film strip: flock of sheep">
+    <img src="images/film-4.jpg" alt="Film strip: goats in a lane">
+    <img src="images/film-5.jpg" alt="Film strip: sunset through a car window">
+  </div>
+
+  <div class="photo__grid">
+    <div class="col">
+      <img class="reveal" src="images/photo-smoke.jpg"  alt="Smoke from a chimney">
+      <img class="reveal" src="images/photo-castle.jpg" alt="Horse statue and castle">
+    </div>
+    <div class="col">
+      <img class="reveal" src="images/photo-ceiling.jpg" alt="Carved ceiling and arches">
+      <img class="reveal" src="images/photo-tunnel.jpg"  alt="Tunnel with traffic">
+    </div>
+    <div class="col col--wide"><img class="reveal" src="images/photo-temple.jpg" alt="People at a temple altar"></div>
+    <div class="col col--wide"><img class="reveal" src="images/photo-idol.jpg"   alt="Ganesh idol in a workshop"></div>
+  </div>
+</section>
+
+<div class="marquee marquee--sketchbook" aria-hidden="true"><div class="marquee__track"><div class="marquee__half"><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i></div><div class="marquee__half"><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i><span>Sketchbook</span><i class="star star--sm"></i></div></div></div>
+
+
+<!-- ===============================================================
+     STEP 8 – SKETCHBOOK  ("Gallery of Illustrations")
+     LEFT = sticky list (stays on screen while you scroll)
+     RIGHT = tall column of rounded picture cards
+     Hover a list item → it highlights and its card lights up (:has()).
+     =============================================================== -->
+<section class="sketch" id="sketchbook">
+
+  <aside class="sketch__list">
+    <h2>Gallery Of Illustrations</h2>
+    <ul>
+      <li><a href="#card-pencil">Pencil sketches</a></li>
+      <li><a href="#card-pen">Pen line art</a></li>
+      <li><a href="#card-digital">Digital art</a></li>
+    </ul>
+  </aside>
+
+  <div class="sketch__cards">
+    <figure class="card" id="card-pencil" data-kind="pencil"><img src="images/ill-pencil.jpg"   alt="Pencil sketch of an anime girl"><figcaption>Pencil Sketches</figcaption></figure>
+    <figure class="card" id="card-pen"    data-kind="pen"><img src="images/ill-pen.jpg"       alt="Pen line art of Cell fist"><figcaption>Pen Line Art</figcaption></figure>
+    <figure class="card" id="card-digital" data-kind="digital"><img src="images/ill-digital.jpg" alt="Digital painting of a waitress with a cupcake"><figcaption>Digital Art</figcaption></figure>
+    <figure class="card" data-kind="digital"><img src="images/ill-birthday.jpg" alt="Birthday illustration with anime characters and a cake"><figcaption>Digital Art</figcaption></figure>
+    <figure class="card" data-kind="digital"><img src="images/ill-still.jpg"    alt="Still life painting of a jug, mug and cloth"><figcaption>Digital Art</figcaption></figure>
+  </div>
+</section>
+
+<!-- Masonry wall of more artwork: CSS "columns" stacks different heights neatly -->
+<section class="wall">
+  <img class="reveal" src="images/grid-1.jpg" alt="Happy birthday Luffy artwork">
+  <img class="reveal" src="images/grid-2.jpg" alt="Sticker sheet mock-up">
+  <img class="reveal" src="images/grid-3.jpg" alt="Happy Krishna Janmashtami illustration">
+  <img class="reveal" src="images/grid-4.jpg" alt="Blue Lock book mock-up">
+  <img class="reveal" src="images/grid-5.jpg" alt="Christmas postcard mock-up">
+  <img class="reveal" src="images/grid-6.jpg" alt="Ink portrait with dark smoke">
+  <img class="reveal" src="images/grid-7.jpg" alt="Pen illustration of Guts">
+  <img class="reveal" src="images/grid-8.jpg" alt="Indian couple illustration poster">
+  <img class="reveal" src="images/grid-9.jpg" alt="Coloured Tanjiro illustration">
+</section>
+
+
+<!-- ===============================================================
+     STEP 9 – MORE PROJECTS  (tabs with NO JavaScript)
+     Two hidden radio buttons remember which tab is chosen. A <label>
+     is the tab button. CSS shows the pane that matches the :checked radio.
+     =============================================================== -->
+<section class="more" id="book">
+
+  <div class="marquee marquee--more" aria-hidden="true"><div class="marquee__track"><div class="marquee__half"><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i></div><div class="marquee__half"><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i><span>More Projects</span><i class="star star--sm"></i></div></div></div>
+
+  <div class="tabs">
+    <input type="radio" name="project" id="tab-book" class="sr-only" checked>
+    <input type="radio" name="project" id="tab-sut"  class="sr-only">
+
+    <div class="tabs__bar">
+      <label for="tab-book">Children's Book</label>
+      <label for="tab-sut">Sutradhar</label>
+    </div>
+
+    <!-- PANE 1 -->
+    <div class="pane pane--book">
+      <img class="b b-cover" src="Frame 85 book figma.png" alt="Book cover: My Drawings Come Alive">
+      <!-- <img class="b b-1" src="images/bk-1.jpg" alt="Spread 1"><img class="b b-2" src="images/bk-2.jpg" alt="Spread 2"> -->
+      <!-- <img class="b b-3" src="images/bk-3.jpg" alt="Spread 3"><img class="b b-4" src="images/bk-4.jpg" alt="Spread 4"> -->
+      <!-- <img class="b b-5" src="images/bk-5.jpg" alt="Spread 5"><img class="b b-6" src="images/bk-6.jpg" alt="Spread 6"> -->
+      <!-- <img class="b b-7" src="images/bk-7.jpg" alt="Spread 7"><img class="b b-8" src="images/bk-8.jpg" alt="Spread 8"> -->
+      <!-- <img class="b b-back" src="images/bk-back.jpg" alt="Back cover"> -->
+      <!-- <img class="b b-qr" src="images/bk-qr.jpg" alt="QR code to the flipbook"> -->
+      <!-- <img class="b b-flip" src="images/bk-flip.jpg" alt="3D mock-up of the book"> -->
+    </div>
+
+    <!-- PANE 2 -->
+    <div class="pane pane--sut">
+      <img class="s s-logo"    src="Frame 85 figma sutradhar.png"    alt="Sutradhar logo">
+      <!-- <img class="s s-toc"     src="images/su-toc.jpg"     alt="Table of contents"> -->
+      <!-- <img class="s s-intro"   src="images/su-intro.jpg"   alt="Introduction and brand story"> -->
+      <!-- <img class="s s-mascot"  src="images/su-mascot.jpg"  alt="Mascot Sutradhar and colour palette"> -->
+      <!-- <img class="s s-usage"   src="images/su-usage.jpg"   alt="Logo usage"> -->
+      <!-- <img class="s s-palette" src="images/su-palette.jpg" alt="Colour palette and moodboard"> -->
+      <!-- <img class="s s-row3"    src="images/su-row3.jpg"    alt="Typography, vision and mission, mock-ups (continues)"> -->
+    </div>
+  </div>
+
+  <div class="more__text">
+    <h2>Children's Book - "My Drawings come alive"</h2>
+    <p>My story “MY DRAWINGS COME ALIVE” is based on a magical brush and a 5 year old's creative mind as she explores with the brush and her learnings through it.all the panels show different emotion and diferent story, her being surprised, then proud,then shocked,scared and her understandings, along with it howand for what she uses her new magical brush for.and why she keeps that magical brush aside and draws with a normal pencil again.i chose magic as a topic because since childhood we all are curious about magic, and what if our drawings come alive? this is what i wanted to show</p>
+
+    <h2>Sutradhar - Personal Project</h2>
+    <p>Project Title: Sutradhar – The Weaver of Solapur Sutradhar is a branding and mascot design project created to celebrate and modernize the rich textile heritage of Solapur, Maharashtra. Solapur is widely known for its iconic handwoven chaddars, towels, bedsheets, and textile craftsmanship that have been part of Indian households for generations. Despite their quality, cultural value, and long-standing reputation, these products often lack a strong contemporary identity that connects with today's younger audience. This project aims to bridge that gap by transforming Solapur Chaddar into a more engaging, memorable, and marketable cultural brand through communication design.</p>
+    <p><em>Project Brief</em><br>The goal of this project was to create a fresh visual identity for Solapur textiles using a character mascot named Sutradhar, meaning holder of the thread or storyteller. The mascot represents the skilled weavers of Solapur and becomes a friendly face of the brand. Through branding, packaging, digital media, merchandise, and storytelling, the project reintroduces Solapur's traditional products in a modern way that appeals to both older generations and Gen Z audiences.</p>
+  </div>
+</section>
+
+
+<!-- ===============================================================
+     STEP 10 – CONTACT  (pink intro, red contact band, social links)
+     =============================================================== -->
+<div class="marquee marquee--connect" aria-hidden="true"><div class="marquee__track"><div class="marquee__half"><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i></div><div class="marquee__half"><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i><span>Lets connect!</span><i class="star star--sm"></i></div></div></div>
+
+<section class="intro" id="branding">
+  <p class="intro__text">
+    Vaishnavi Gore is a <span class="gap"></span><span class="star star--wine star--inline"></span>second year
+    communication design <span class="gap"></span> student based in
+    Mumbai. Enthusiatic about graphic design and always up to work with creative
+    people, she's also very passionate about everything.
+  </p>
+  <span class="star star--wine intro__star1"></span>
+  <span class="star star--wine intro__star2"></span>
+</section>
+
+<section class="reach" id="contact">
+  <h2 class="reach__title">CONTACT ME!!</h2>
+  <div class="reach__body">
+    <p>If you want something made with care, attention and passion, if you have an idea or a creative fantasy in mind,</p>
+    <img class="reach__phone" src="image 20 phone.png" alt="Red retro telephone sticker">
+    <p>or if something you just saw in my work or personality resonates with you in any way, don't be afraid to reach out. I'd be delighted to help you and bring your project to life. Let's connect and create something meaningful and full of life together.</p>
+  </div>
+</section>
+
+<section class="links">
+  <ul class="links__big">
+    <li><a href="https://www.instagram.com/vivixartts" target="_blank" rel="noopener">INSTAGRAM</a></li>
+    <li><a href="https://www.behance.net/vaishnavigore3" target="_blank" rel="noopener">BEHANCE</a></li>
+    <li><a href="https://www.linkedin.com/in/vaishnavi-gore-4b039639b/" target="_blank" rel="noopener">LINKEDIN</a></li>
+  </ul>
+
+  <img class="st st--child"   src="images/ct-child.jpg"   alt="Childhood photo holding a drawing">
+  <img class="st st--phones"  src="images/ct-phones.jpg"  alt="Headphones sticker">
+  <p   class="links__handles">@vivixartts<br>@vivi.d.signs</p>
+  <img class="st st--cord drop" src="image 61 hanging phone.png" alt="">
+  <img class="st st--luffy"   src="images/ct-luffy.jpg"   alt="Luffy sticker">
+  <img class="st st--spidey"  src="images/ct-spidey.jpg"  alt="Spider-Man star sticker">
+  <img class="st st--key"     src="images/ct-key.jpg"     alt="Totoro keychain">
+
+  <div class="marquee marquee--thanks" aria-hidden="true"><div class="marquee__track"><div class="marquee__half"><span>Thank you for your <b>Time</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Thank you for your <b>Time</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Thank you for your <b>Time</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i></div><div class="marquee__half"><span>Thank you for your <b>Time</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Thank you for your <b>Time</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i><span>Thank you for your <b>Time</b></span><i class="star star--sm"></i><span>Welcome to my <b>Portfolio</b></span><i class="star star--sm"></i></div></div></div>
+
+  <!-- A real form with no JavaScript: pressing SEND opens the visitor's email app -->
+  <form class="connect" action="mailto:vaishnavidesigns15@gmail.com" method="post" enctype="text/plain">
+    <label for="mail">Lets Connect!</label>
+    <input id="mail" type="email" name="email" placeholder="Enter your email" required>
+    <button type="submit">SEND!</button>
+  </form>
+
+  <div class="foot">
+    <span>9892283751</span><span><a href="https://www.instagram.com/vivixartts">@vivixartts</a></span> <span> <a href="https://www.instagram.com/vivi.d.signs?bqrl=MWd3Yzg2MzZicDBz">@vivi.d.signs</a>  </span>
+    <span class="icons"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Twitter">t</a><a href="https://www.instagram.com/vivixartts" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a></span>
+  </div>
+  <p class="copy">© 2026 VaishnaviPortfolio. All rights reserved <span><a href="#">Terms Of Use</a> <a href="#">Privacy Policy</a></span></p>
+</section>
+
+</body>
+</html>

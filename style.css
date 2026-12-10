@@ -1,0 +1,337 @@
+/* =====================================================================
+   VAISHNAVI GORE – SCROLLING PORTFOLIO  (style.css)
+   Read top to bottom: each block matches a STEP in index.html.
+   ===================================================================== */
+
+/* ---------- 0. BASICS & "VARIABLES" ----------
+   :root variables = colours/fonts defined ONCE. Change --hero here and the
+   whole page updates. */
+:root{
+  --hero:#f3e0a7;  --maroon:#432025;  --nav:#422a75;  --indigo:#1c0054;
+  --band:#86769c;  --dark:#150a2e;    --pink:#fce5f2; --wine:#7a0c18;
+  --blue:#0d82e9;  --mint:#d8fffe;
+  --serif:'Libre Baskerville',Georgia,serif;
+  --head:'Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'Alike',Georgia,serif;
+  --type:'Special Elite','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}          /* remove default gaps */
+html{scroll-behavior:smooth}                          /* menu links glide */
+body{font-family:var(--body);background:var(--hero);color:#1a1a1a;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+.sr-only{position:absolute;opacity:0;pointer-events:none}   /* hides the tab radios */
+
+/* ---------- STAR shape drawn with clip-path (no image) ---------- */
+.star{display:inline-block;width:2.4vw;height:2.4vw;background:currentColor;
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.star--sm{width:1.6vw;height:1.6vw;margin:0 2.2vw}
+.star--white{color:#fff}.star--wine{color:var(--wine)}
+
+/* ---------- MARQUEE = endless scrolling banner ----------
+   The track holds the same content TWICE. We slide it left by exactly
+   50% (one copy) and restart – the eye sees a seamless loop. */
+.marquee{overflow:hidden;white-space:nowrap;background:var(--indigo);color:#fff;
+  font-family:var(--head);font-size:3.2vw;padding:.9vw 0}
+.marquee__track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee__half{display:flex;align-items:center;flex-shrink:0}
+.marquee:hover .marquee__track{animation-play-state:paused}   /* hover = pause */
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee b{font-weight:700;color:#ffd84d}
+.marquee--welcome{background:#2b8f4a;font-size:2vw;padding:.7vw 0}
+.marquee--posters,.marquee--photography,.marquee--sketchbook,.marquee--more{font-size:5vw;padding:1.2vw 0}
+.marquee--sketchbook{background:var(--band)}
+.marquee--more{background:#26124f}
+.marquee--connect{background:var(--indigo)}
+.marquee--thanks{background:#2b8f4a;font-size:2vw;padding:.7vw 0}
+.marquee--connect,.marquee--photography{font-size:5vw}
+
+/* ---------- 1. HERO ---------- */
+.top{overflow-x:clip}   /* never let a big title create a sideways scrollbar */
+.hero{text-align:center;padding:3vw 2vw 1vw}
+.hero__year{font-family:var(--serif);font-size:2.4vw;letter-spacing:.3vw}
+.hero__title{font-family:var(--head);font-weight:700;font-size:16vw;line-height:.95;
+  color:var(--maroon);letter-spacing:.5vw}
+
+/* ---------- 2. FOLDER ---------- */
+.folder{position:relative;margin:2vw 6vw 0;background:var(--maroon);border-radius:2vw 2vw 0 0;
+  padding:7vw 6vw 0;text-align:center}
+.folder::before{content:"";position:absolute;left:0;top:-3vw;width:30%;height:3vw;
+  background:var(--maroon);border-radius:2vw 2vw 0 0}              /* the folder "tab" */
+.folder__title{position:absolute;left:3vw;top:-2.4vw;color:#fff;font-family:var(--head);
+  font-size:2.4vw;font-weight:400;z-index:1}
+.folder__img{margin:0 auto;width:68%;transform:translateY(-3vw)}
+
+/* ---------- 3. BIO (CSS Grid) ---------- */
+.bio{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:2.5vw 3vw;
+  background:var(--maroon);color:#fff;margin:0 6vw 4vw;padding:2vw 4vw 5vw;
+  border-radius:0 0 2vw 2vw}
+.bio__photo img{border-radius:1vw;width:100%}
+.bio__note{background:var(--pink);color:#3a1020;padding:2vw;border-radius:1.2vw;
+  font-size:1.35vw;line-height:1.5;position:relative;rotate:-1.5deg}
+.bio__mugs{width:45%;margin:1vw auto 0;mix-blend-mode:multiply}
+.bio__side{font-size:1.5vw}
+.plain-h{font-family:var(--head);font-weight:400;font-size:2.2vw;margin:0 0 1vw}
+.serif-h{font-family:var(--serif);font-size:1.8vw;margin-bottom:1vw}
+.langs li{margin-bottom:.4vw;font-size:1.4vw}
+.bio__contact li,.bio__edu li{font-size:1.15vw;margin-bottom:.6vw}
+.bio__edu li{display:flex;gap:1.2vw}.bio__edu b{min-width:3.4vw}
+.bio__edu small{display:block;opacity:.8}
+.pills{display:flex;flex-wrap:wrap;gap:.6vw}
+.pills li{background:#fff;color:var(--maroon);padding:.4vw 1vw;border-radius:2vw;font-size:1.05vw}
+
+/* --- CSS-only software icons (--sz = icon size) --- */
+.tools{display:flex;flex-wrap:wrap;gap:.8vw;margin-bottom:2vw}
+.tool{--sz:4.4vw;width:var(--sz);height:var(--sz);border-radius:22%;display:grid;place-items:center;
+  font-family:var(--head);font-weight:700;font-size:calc(var(--sz)*.45);
+  transition:transform .25s}
+.tool:hover{transform:translateY(-.4vw) rotate(-6deg)}
+.tool--ai{background:#330000;color:#ff9a00}
+.tool--id{background:#49021f;color:#ff3b6b}
+.tool--ps{background:#001e36;color:#31a8ff}
+.tool--web{background:#4353ff;color:#fff}
+.tool--canva{background:linear-gradient(135deg,#00c4cc,#7d2ae8);border-radius:50%;color:#fff;font-family:var(--serif)}
+.tool--fig{background:#2c2c2c;padding:calc(var(--sz)*.22);grid-template-columns:1fr 1fr;gap:0}
+.tool--fig i{width:100%;aspect-ratio:1;border-radius:50%}
+.tool--fig i:nth-child(1){background:#f24e1e}.tool--fig i:nth-child(2){background:#a259ff}
+.tool--fig i:nth-child(3){background:#ff7262}.tool--fig i:nth-child(4){background:#1abcfe}
+
+/* ---------- 4. NAV BAR ---------- */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:2vw;
+  background:var(--nav);padding:1.6vw 4vw}
+.pill{display:inline-block;background:#fff;color:var(--indigo);font-family:var(--head);
+  font-size:1.7vw;padding:.6vw 2.4vw;border-radius:3vw;transition:transform .2s,background .2s}
+.pill:hover{background:#ffd84d;transform:translateY(-.3vw) scale(1.05)}
+.bar__links{display:flex;gap:1.2vw}
+
+/* ---------- 5. CONTENTS MENU ---------- */
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;background:var(--maroon);padding:5vw 5vw 6vw}
+.menu__cover{grid-column:1/4;grid-row:1/3;position:relative}
+.menu__cover img{width:100%;border-radius:1.2vw}
+.letters span{position:absolute;left:var(--x);top:var(--y);font-family:var(--head);font-weight:700;
+  font-size:5vw;color:#fff;rotate:var(--r)}
+.plate{position:relative;display:block;border-radius:50%;overflow:hidden;aspect-ratio:1;
+  transition:transform .3s}
+.plate img{width:100%;height:100%;object-fit:cover}
+.plate span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  font-family:var(--head);font-size:2.4vw;color:#fff;background:rgba(0,0,0,.28);transition:background .3s}
+.plate:hover{transform:scale(1.07) rotate(-3deg)}
+.plate:hover span{background:rgba(0,0,0,0)}
+.plate--posters{grid-column:4;grid-row:1}
+.plate--branding{grid-column:4;grid-row:2}
+
+/* ---------- 6. POSTERS ---------- */
+.posters{background:var(--dark)}
+.gallery{position:relative;overflow:hidden;padding:3vw 0}
+.gallery__row{display:flex;margin-bottom:2vw}
+.gallery__row img{width:130%;max-width:none}
+.gallery__row--b img{margin-left:-30%}
+.gallery__star{position:absolute;right:3vw;top:1vw;width:5vw;height:5vw}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;padding:4vw 8vw 6vw;background:var(--dark)}
+.frame{width:100%;transition:transform .3s}
+.frame:hover{transform:scale(1.04) rotate(1.5deg)}
+
+/* ---------- 7. PHOTOGRAPHY ---------- */
+.photo{background:var(--maroon);padding:4vw 5vw 6vw}
+.film{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2vw;margin-bottom:4vw}
+.film img{transition:transform .3s}.film img:hover{transform:translateY(-1vw)}
+.photo__grid{display:grid;grid-template-columns:1fr 1fr 1.4fr 1.4fr;gap:1.5vw;align-items:start}
+.photo__grid .col{display:grid;gap:1.5vw}
+.photo__grid img{width:100%;border-radius:.6vw;transition:transform .3s}
+.photo__grid img:hover{transform:scale(1.04)}
+
+/* ---------- 8. SKETCHBOOK ---------- */
+.sketch{display:grid;grid-template-columns:1fr 1.6fr;gap:4vw;background:var(--band);padding:5vw}
+/* position:sticky = the list stays pinned while the cards scroll past */
+.sketch__list{position:sticky;top:4vw;align-self:start;color:#fff}
+.sketch__list h2{font-family:var(--head);font-size:5vw;line-height:1.05;margin-bottom:2vw}
+.sketch__list a{display:block;font-family:var(--serif);font-size:1.7vw;padding:.6vw 0;transition:padding .25s,color .25s}
+.sketch__list a:hover{padding-left:1.5vw;color:#ffd84d}
+.sketch__cards{display:grid;gap:3vw}
+.card{background:#fff;padding:1.2vw;border-radius:30vw 30vw 1.2vw 1.2vw;overflow:hidden;transition:transform .3s}
+.card img{width:100%;border-radius:28vw 28vw .6vw .6vw}
+/* the picture already contains its title, so the caption is hidden visually but kept for screen readers */
+.card figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.card:hover{transform:scale(1.03)}
+/* :has() = "highlight the card whose kind matches the hovered list item" */
+.sketch:has(a[href="#card-pencil"]:hover) .card[data-kind="pencil"],
+.sketch:has(a[href="#card-pen"]:hover) .card[data-kind="pen"],
+.sketch:has(a[href="#card-digital"]:hover) .card[data-kind="digital"]{outline:.4vw solid #ffd84d}
+
+.wall{columns:3;column-gap:1.5vw;padding:3vw 5vw;background:var(--band)}
+.wall img{width:100%;margin-bottom:1.5vw;break-inside:avoid;border-radius:.6vw;transition:transform .3s}
+.wall img:hover{transform:rotate(-1.5deg) scale(1.03)}
+
+/* ---------- 9. MORE PROJECTS – radio-button TABS ---------- */
+.more{background:var(--dark);color:#fff}
+.tabs{background:var(--mint);padding:3vw 5vw 5vw}
+.tabs__bar{display:flex;gap:1.5vw;margin-bottom:3vw}
+.tabs__bar label{cursor:pointer;background:#fff;color:#150a2e;font-family:var(--head);font-size:2vw;
+  padding:.6vw 2.5vw;border-radius:3vw;transition:background .2s}
+.tabs__bar label:hover{background:#ffd84d}
+.pane{display:none}                                  /* both hidden by default… */
+#tab-book:checked ~ .pane--book,
+#tab-sut:checked  ~ .pane--sut{display:grid}         /* …the CHECKED one shows */
+#tab-book:checked ~ .tabs__bar label[for="tab-book"],
+#tab-sut:checked  ~ .tabs__bar label[for="tab-sut"]{background:var(--indigo);color:#fff}
+.pane--book{grid-template-columns:repeat(4,1fr);gap:1.5vw;align-items:start}
+.pane--book img,.pane--sut img{width:100%;border-radius:.6vw}
+.b-cover{grid-column:1/4;grid-row:3/4} 
+.b-flip{grid-column:3/5}
+.pane--sut{grid-column:1/4;grid-row:3/4}
+.s-row3{grid-column:1/3}
+.more__text{padding:4vw 8vw 6vw;font-size:1.3vw;line-height:1.7}
+.more__text h2{font-family:var(--head);font-weight:400;font-size:2.4vw;margin:2vw 0 1vw}
+.more__text p{margin-bottom:1.2vw}
+
+/* ---------- 10. CONTACT ---------- */
+.intro{position:relative;background:var(--pink);color:var(--wine);padding:7vw 8vw;overflow:hidden}
+.intro__text{font-family:var(--type);font-size:2.6vw;line-height:1.5}
+.gap{display:inline-block;width:5vw}
+.star--inline{width:1.6vw;height:1.6vw}
+.intro__star1{position:absolute;right:6vw;top:3vw;width:5vw;height:5vw}
+.intro__star2{position:absolute;left:4vw;bottom:2vw;width:3vw;height:3vw}
+/* typewriter reveal: width grows from 0 as the section scrolls in */
+.reach{background:var(--wine);color:#fff;padding:5vw 8vw}
+.reach__title{font-family:var(--head);font-size:14vw;line-height:1;text-align:center}
+.reach__body{display:grid;grid-template-columns:1fr auto 1fr;gap:3vw;align-items:center;
+  font-family:var(--type);font-size:1.5vw;line-height:1.6;margin-top:3vw}
+.reach__phone{width:19vw;transition:transform .4s}.reach__phone:hover{transform:rotate(12deg)}
+
+.links{position:relative;background:var(--indigo);color:#fff;padding:5vw 0 0;min-height:60vw}
+.links__big{display:grid;gap:1vw;padding:0 6vw}
+.links__big a{font-family:var(--head);font-weight:700;font-size:9vw;line-height:1;
+  display:inline-block;transition:transform .3s,color .3s}
+.links__big a:hover{transform:translateX(2vw);color:#ffd84d}
+.st{position:absolute;transition:transform .3s}.st:hover{transform:rotate(-8deg) scale(1.08)}
+.st--child{width:20vw;right:8vw;top:3vw;rotate:6deg}
+.st--phones{width:15vw;right:30vw;top:12vw;rotate:-8deg}
+.st--cord{width:50vw;left:20vw;top:34vw}
+.st--luffy{width:10vw;right:9vw;top:28vw;rotate:-5deg}
+.st--spidey{width:9vw;left:7vw;top:38vw}
+.st--key{width:12vw;left:22vw;top:42vw}
+.links__handles{position:absolute;left:7vw;top:50vw;font-family:var(--type);font-size:2vw}
+.links .marquee{margin-top:58vw}
+.connect{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2vw;
+  background:var(--blue);padding:5vw 6vw}
+.connect label{font-family:var(--head);font-size:5vw;width:100%;text-align:center}
+.connect input{flex:1 1 30vw;max-width:50vw;padding:1.2vw 2vw;border-radius:3vw;border:0;
+  font-size:1.6vw;font-family:var(--body)}
+.connect button{background:var(--indigo);color:#fff;border:0;border-radius:3vw;padding:1.2vw 3vw;
+  font-family:var(--head);font-size:2vw;cursor:pointer;transition:transform .2s,background .2s}
+.connect button:hover{background:#ffd84d;color:var(--indigo);transform:scale(1.07)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1vw;background:var(--indigo);
+  padding:2vw 6vw;font-size:1.3vw}
+.icons{display:flex;gap:1vw}.icons a{width:2.4vw;height:2.4vw;border-radius:50%;background:#fff;
+  color:var(--indigo);display:grid;place-items:center;font-size:1.2vw}
+.copy{display:flex;justify-content:space-between;background:var(--indigo);color:#bbb;
+  padding:0 6vw 2vw;font-size:1vw}
+.copy span a{margin-left:1.5vw}
+
+/* =====================================================================
+   SCROLL-DRIVEN EFFECTS (no JavaScript)
+   animation-timeline:view() = play the animation as the element travels
+   through the screen. Wrapped in @supports so old browsers just show the
+   final layout.
+   ===================================================================== */
+@supports (animation-timeline: view()){
+  @keyframes rise{from{opacity:0;translate:0 6vw}to{opacity:1;translate:0 0}}
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+
+  @keyframes slide-l{from{translate:-25% 0}to{translate:0 0}}
+  @keyframes slide-r{from{translate:25% 0}to{translate:0 0}}
+  .gallery__row--a img{animation:slide-r linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  .gallery__row--b img{animation:slide-l linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+
+  @keyframes par{from{translate:0 4vw}to{translate:0 -4vw}}
+  .parallax{animation:par linear both;animation-timeline:view()}
+
+  @keyframes drop{from{opacity:0;translate:0 -8vw}to{opacity:1;translate:0 0}}
+  .letters span{animation:drop ease-out both;animation-timeline:view();
+    animation-range:entry calc(10% + var(--i)*6%) entry calc(40% + var(--i)*6%)}
+  .st--cord.drop{animation:drop ease-out both;animation-timeline:view();animation-range:entry 0% entry 80%}
+
+  @keyframes navcolor{from{background:var(--nav)}to{background:var(--indigo)}}
+  .bar{animation:navcolor linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+
+  @keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .intro__text{animation:grow linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+}
+
+/* Respect people who turn animations off in their device settings */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important}
+}
+
+/* =====================================================================
+   RESPONSIVE – @media queries re-arrange the layout on smaller screens
+   ===================================================================== */
+/* ---- TABLET ---- */
+@media (max-width:900px){
+  .bio{grid-template-columns:1fr 1fr}
+  .bio__note{font-size:2.2vw}
+  .bio__side{font-size:2.4vw}.plain-h{font-size:3.4vw}.serif-h{font-size:3vw}
+  .bio__contact li,.bio__edu li,.langs li{font-size:2vw}.pills li{font-size:1.8vw}
+  .tool{--sz:7vw}
+  .pill{font-size:2.6vw}
+  .photo__grid{grid-template-columns:1fr 1fr}
+  .sketch{grid-template-columns:1fr}.sketch__list{position:static}
+  .sketch__list h2{font-size:8vw}.sketch__list a{font-size:3vw}
+  
+  .wall{columns:2}
+  .pane--book{grid-template-columns:repeat(2,1fr)}
+  .more__text{font-size:2vw}.more__text h2{font-size:3.4vw}
+  .tabs__bar label{font-size:3vw}
+  .intro__text{font-size:3.6vw}
+  .reach__body{grid-template-columns:1fr;font-size:2.4vw;text-align:center}
+  .reach__phone{margin:0 auto;width:26vw}
+  .links__big a{font-size:12vw}
+  .connect input{font-size:2.4vw}.connect button{font-size:3vw}
+  .foot{font-size:2vw}.copy{font-size:1.6vw}.icons a{width:4vw;height:4vw;font-size:2vw}
+}
+/* ---- PHONE ---- */
+@media (max-width:600px){
+  .marquee{font-size:7vw}.marquee--welcome,.marquee--thanks{font-size:4vw}
+  .marquee--posters,.marquee--photography,.marquee--sketchbook,.marquee--more,.marquee--connect{font-size:9vw}
+  .star--sm{width:3vw;height:3vw}
+  .hero__year{font-size:4vw}
+  .folder{margin:6vw 3vw 0;padding:10vw 4vw 0}.folder__title{font-size:5vw;top:-4.6vw}
+  .folder::before{top:-5vw;height:5vw}
+  .bio{grid-template-columns:1fr;margin:0 3vw 6vw;padding:5vw}
+  .bio__note{font-size:4vw;rotate:0deg}.bio__side{font-size:4vw}
+  .plain-h{font-size:6vw}.serif-h{font-size:5.5vw}
+  .bio__contact li,.bio__edu li,.langs li{font-size:3.8vw}.pills li{font-size:3.4vw;padding:1vw 3vw}
+  .tool{--sz:14vw}
+  .bar{flex-direction:column;padding:5vw}.pill{font-size:5vw;padding:1.5vw 6vw}
+  .bar__links{flex-wrap:wrap;justify-content:center;gap:3vw}
+  .menu{grid-template-columns:1fr 1fr;padding:6vw}
+  .menu__cover{grid-column:1/3;grid-row:auto}
+  .plate--posters,.plate--branding{grid-column:auto;grid-row:auto}
+  .plate span{font-size:5vw}
+  .letters span{font-size:9vw}
+  .gallery__row img{width:220%}.gallery__row--b img{margin-left:-110%}
+  .frames{grid-template-columns:1fr 1fr;padding:6vw}
+  .photo{padding:6vw}.film{grid-template-columns:repeat(3,1fr)}
+  .photo__grid{gap:3vw}.photo__grid .col{gap:3vw}
+  .sketch{padding:6vw}.sketch__list h2{font-size:11vw}.sketch__list a{font-size:5vw}
+  
+  .wall{columns:1;padding:6vw}
+  .tabs{padding:6vw}.tabs__bar label{font-size:4.4vw;padding:1.5vw 4vw}
+  .pane--book,.pane--sut{grid-template-columns:1fr}
+  .b-cover,.b-flip,.s-row3{grid-column:auto;grid-row:auto}
+  .more__text{font-size:3.8vw;padding:6vw}.more__text h2{font-size:6vw}
+  .intro{padding:10vw 6vw}.intro__text{font-size:5.4vw}
+  .reach{padding:8vw 6vw}.reach__body{font-size:3.8vw}.reach__phone{width:40vw}
+  .links{min-height:0;padding-bottom:8vw}
+  .links__big a{font-size:15vw}
+  .st{position:static;display:inline-block;margin:2vw;width:28vw;rotate:0deg}
+  .st--cord{display:none}.st--spidey{display:none}
+  .links__handles{position:static;font-size:5vw;padding:3vw 6vw}
+  .links .marquee{margin-top:6vw}
+  .connect{padding:8vw 5vw}.connect label{font-size:10vw}
+  .connect input{flex:1 1 100%;max-width:none;font-size:4.2vw;padding:3vw 5vw}
+  .connect button{font-size:5vw;padding:3vw 8vw}
+  .foot{font-size:3.6vw;padding:5vw}.icons a{width:8vw;height:8vw;font-size:4vw}
+  .copy{flex-direction:column;font-size:3vw;gap:2vw;padding:0 5vw 5vw}
+}
